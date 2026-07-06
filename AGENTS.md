@@ -34,6 +34,6 @@
 - **New Features**: Consider if a legacy `@tpm-*` equivalent option should also be supported for backward compatibility.
 
 ## Testing Quirks
-- **Race Detector**: Enabled by default in all `Makefile` test targets.
+- **Race Detector**: Enabled by default in all `Makefile` test targets. Note that this requires `CGO_ENABLED=1` and a working C compiler (e.g., `gcc`). If `gcc` is missing, run tests directly with `go test` and without the `-race` flag.
 - **Known Failures**: `internal/git/cli` has tests (e.g., `TestCloner_CloneWithCommitSHA`) that fail under Git 2.43+ due to `--end-of-options` injection. This is a known issue and does not affect the built binary's runtime behavior.
 - **Tmux Dependency**: Integration and E2E tests require a working `tmux` environment.
